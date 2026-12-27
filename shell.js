@@ -1,7 +1,7 @@
 'use strict';
 /* Phần riêng của bản web: tiếng và cử chỉ trên iPad. Nạp trước game.js */
 (() => {
-  // iPad gạt im lặng vẫn nghe được tiếng đọc (Safari 16.4 trở lên)
+  // iPad gạt im lặng vẫn nghe được tiếng đọc (Safari 16.4 trở lên); ears.js đổi kiểu khi mở micro
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* Safari cũ */ }
   // Safari không cho kéo, phóng to trang khi bé quẹt nhiều ngón
   for (const n of ['touchmove', 'gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(n, (e) => e.preventDefault(), { passive: false });
